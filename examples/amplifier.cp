@@ -1,0 +1,31 @@
+* Two-Stage RC Coupled Amplifier
+.TITLE Multi-Stage Amplifier
+
+* Input stage
+V1 VIN GND AC 1mV
+R1 VIN BASE1 10k
+C1 BASE1 GND 1u
+
+* First stage
+R2 VCC COLLECTOR1 2.2k
+R3 BASE1 GND 47k
+R4 COLLECTOR1 EMITTER1 1k
+C2 EMITTER1 GND 100u
+
+* Coupling network
+C3 COLLECTOR1 BASE2 10u
+R5 BASE2 GND 22k
+
+* Second stage
+R6 VCC COLLECTOR2 4.7k
+R7 COLLECTOR2 EMITTER2 2.2k
+C4 EMITTER2 GND 47u
+
+* Output
+C5 COLLECTOR2 VOUT 22u
+R8 VOUT GND 10k
+
+* Power supply
+V2 VCC GND 12V
+
+.END
